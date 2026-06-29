@@ -48,6 +48,29 @@
   }
 }
 
+.publication__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.45em;
+  margin-top: -0.25em;
+  margin-bottom: 0.5em;
+  font-family: $sans-serif-narrow;
+  font-size: 0.935rem;
+  font-weight: 400;
+  line-height: 1.35;
+
+  a,
+  a + a {
+    color: #EB5929;
+    opacity: 1;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
 /* remove border*/
 .page__content {
 

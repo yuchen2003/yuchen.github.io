@@ -20,14 +20,16 @@
     {% if post.collection == 'publications' %}
       <h2 class="archive__item-title" itemprop="headline" style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5em; color: #EB5929;">
         {{ title }}
-        <span style="font-size: 0.85em; font-weight: 400; margin-left: 0.5em;">
-          {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank" style="text-decoration: none;">[paper]</a>{% endif %}
-          {% if post.codeurl %}<a href="{{ post.codeurl }}" target="_blank" style="text-decoration: none;">[code]</a>{% endif %}
-          {% if post.posterurl %}<a href="{{ post.posterurl }}" target="_blank" style="text-decoration: none;">[poster]</a>{% endif %}
-          {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank" style="text-decoration: none;">[slides]</a>{% endif %}
-          {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}" target="_blank" style="text-decoration: none;">[bibtex]</a>{% endif %}
-        </span>
       </h2>
+      {% if post.paperurl or post.codeurl or post.posterurl or post.slidesurl or post.bibtexurl %}
+        <div class="publication__links" aria-label="Publication links">
+          {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank">[paper]</a>{% endif %}
+          {% if post.codeurl %}<a href="{{ post.codeurl }}" target="_blank">[code]</a>{% endif %}
+          {% if post.posterurl %}<a href="{{ post.posterurl }}" target="_blank">[poster]</a>{% endif %}
+          {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank">[slides]</a>{% endif %}
+          {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}" target="_blank">[bibtex]</a>{% endif %}
+        </div>
+      {% endif %}
       
       <div style="display: flex; gap: 1.5em; margin-top: 0.5em; flex-wrap: wrap; align-items: center;">
         {% if publication_teaser %}

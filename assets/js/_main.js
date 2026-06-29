@@ -16,7 +16,7 @@ let determineComputedTheme = () => {
   if (themeSetting != "system") {
     return themeSetting;
   }
-  return (userPref && userPref("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light";
 };
 
 // detect OS/browser preference
@@ -92,12 +92,17 @@ $(document).ready(function () {
 
   // If the user hasn't chosen a theme, follow the OS preference
   setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
+  const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const handleColorSchemeChange = (e) => {
+    if (!localStorage.getItem("theme")) {
+      setTheme(e.matches ? "dark" : "light");
+    }
+  };
+  if (colorSchemeQuery.addEventListener) {
+    colorSchemeQuery.addEventListener("change", handleColorSchemeChange);
+  } else if (colorSchemeQuery.addListener) {
+    colorSchemeQuery.addListener(handleColorSchemeChange);
+  }
 
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
