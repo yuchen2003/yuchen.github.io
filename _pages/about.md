@@ -36,8 +36,18 @@ Publication
 ======
 
 {% assign sorted_publications = site.publications | sort: 'date' | reverse %}
-{% for post in sorted_publications %}
-- {{ post.authors | strip }} {% if post.paperurl %}[{{ post.title }}]({{ post.paperurl }}){% else %}{{ post.title }}{% endif %}. *{{ post.venue }}*, {{ post.date | date: "%Y" }}.
+{% for category in site.publication_category %}
+{% assign category_publications = sorted_publications | where: 'category', category[0] %}
+{% if category_publications.size > 0 %}
+
+### {{ category[1].title }}
+
+<ul markdown="0">
+{% for post in category_publications %}
+  <li>{{ post.authors | strip | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% if post.paperurl %}<a href="{{ post.paperurl | escape }}">{{ post.title | escape }}</a>{% else %}{{ post.title | escape }}{% endif %}. <em>{{ post.venue | escape }}</em>, {{ post.date | date: "%Y" }}.</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% endfor %}
 
 Awards and Honors

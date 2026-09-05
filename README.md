@@ -22,6 +22,37 @@ Additional tutorials for working with the Academic Pages template can be found a
 
 ## Running locally
 
+### Publication categories
+
+Set these front matter fields in each `_publications/*.md` file:
+
+```yaml
+collection: publications
+category: manuscripts # Journal Articles; use conferences for Conference Papers
+```
+
+The category keys and displayed headings are defined in `_config.yml` under
+`publication_category`. Keep `collection` as `publications` without a trailing slash.
+
+### macOS upgrades and native gems
+
+If preview stops finding installed gems after a macOS upgrade, the native
+extensions in `vendor/bundle` may belong to the previous Darwin version. Rebuild
+them for the current Ruby and SDK; keep `Gemfile.lock` to preserve dependency versions.
+For the system Ruby 2.6 setup used by this checkout, reinstall the cached native gems:
+
+```bash
+export GEM_HOME="$PWD/vendor/bundle/ruby/2.6.0"
+export GEM_PATH="$GEM_HOME"
+export CPLUS_INCLUDE_PATH="$(xcrun --show-sdk-path)/usr/include/c++/v1"
+gem install --local "$GEM_HOME"/cache/{commonmarker,eventmachine,ffi,http_parser.rb,nokogiri,racc}-*.gem --no-document
+bundle check
+bundle exec jekyll serve --port 4000
+```
+
+Open `http://localhost:4000/ycxiao/`. Run these commands from the repository root
+in a dedicated terminal; the Ruby directory must match the Ruby version in use.
+
 When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
 
 1. Clone the repository and made updates as detailed above.
